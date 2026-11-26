@@ -1,0 +1,366 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barcelona 1992 · Judo</title>
+  <meta name="description" content="Barcelona 1992: the Olympic judo tournament at Palau Blaugrana, and the first Olympic medals in Israel's history.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blau: #0b1f4d;
+      --blau-2: #13306e;
+      --grana: #a50044;
+      --gold: #edbb00;
+      --silver: #c9ced6;
+      --bronze: #c07a3b;
+      --paper: #f5f1e8;
+      --ink: #0d0d12;
+      --muted: #6b6f7b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .display { font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 0.02em; line-height: 0.95; }
+    a { color: inherit; }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 6vw;
+      color: #fff;
+      transition: background .3s, padding .3s;
+    }
+    nav.scrolled { background: rgba(11, 31, 77, .95); padding: 12px 6vw; backdrop-filter: blur(6px); }
+    nav .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; text-decoration: none; }
+    nav .logo span { color: var(--gold); }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav ul a { text-decoration: none; font-size: .9rem; font-weight: 500; opacity: .85; }
+    nav ul a:hover { opacity: 1; color: var(--gold); }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      position: relative; overflow: hidden;
+      color: #fff;
+      background: linear-gradient(90deg, var(--blau) 0 50%, var(--grana) 50% 100%);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.07) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 2px, transparent 2px);
+      background-size: 120px 60px;
+    }
+    .hero-inner { position: relative; text-align: center; padding: 0 6vw; }
+    .hero .kicker {
+      display: inline-block; font-weight: 700; font-size: .8rem; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid var(--gold); padding: 6px 14px; margin-bottom: 28px;
+    }
+    .hero h1 { font-size: clamp(4rem, 14vw, 12rem); }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero p { max-width: 560px; margin: 24px auto 0; font-size: 1.1rem; opacity: .9; }
+    .belt {
+      position: absolute; left: 0; right: 0; bottom: 18%;
+      height: 26px; background: var(--ink); opacity: .9;
+    }
+    .belt::after {
+      content: ""; position: absolute; left: 50%; top: -14px; transform: translateX(-50%);
+      width: 54px; height: 54px; background: var(--ink); border-radius: 6px;
+    }
+    .scroll-cue {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; opacity: .7;
+      animation: bob 2s ease-in-out infinite;
+    }
+    @keyframes bob { 50% { transform: translate(-50%, 8px); } }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 110px 6vw; }
+    .label {
+      font-size: .78rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--grana); margin-bottom: 14px;
+    }
+    h2 { font-size: clamp(2.8rem, 7vw, 5.5rem); margin-bottom: 28px; }
+    .lead { max-width: 680px; font-size: 1.15rem; color: #33343c; }
+
+    /* ---------- STATS ---------- */
+    .stats { background: var(--blau); color: #fff; }
+    .stats .label { color: var(--gold); }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px; margin-top: 50px; background: rgba(255,255,255,.15);
+    }
+    .stat { background: var(--blau); padding: 34px 26px; }
+    .stat .num { font-family: 'Bebas Neue', sans-serif; font-size: 4.5rem; color: var(--gold); line-height: 1; }
+    .stat .txt { font-size: .95rem; opacity: .85; margin-top: 8px; }
+
+    /* ---------- MEDALS ---------- */
+    .medal-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px; margin-top: 50px;
+    }
+    .medal-card {
+      background: #fff; border: 2px solid var(--ink); padding: 36px;
+      position: relative; box-shadow: 10px 10px 0 var(--ink);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .medal-card:hover { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--ink); }
+    .medal {
+      width: 74px; height: 74px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--ink);
+      border: 3px solid var(--ink); margin-bottom: 22px;
+    }
+    .medal.silver { background: radial-gradient(circle at 30% 30%, #fff, var(--silver)); }
+    .medal.bronze { background: radial-gradient(circle at 30% 30%, #f1c49a, var(--bronze)); }
+    .medal-card h3 { font-size: 2.6rem; }
+    .medal-card .meta { color: var(--grana); font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; margin: 6px 0 16px; }
+    .medal-card p { color: #3a3b44; }
+
+    /* ---------- TIMELINE ---------- */
+    .timeline-section { background: #fff; }
+    .timeline { margin-top: 50px; border-left: 4px solid var(--ink); max-width: 760px; }
+    .t-item { position: relative; padding: 0 0 44px 40px; }
+    .t-item::before {
+      content: ""; position: absolute; left: -14px; top: 4px;
+      width: 24px; height: 24px; background: var(--paper);
+      border: 4px solid var(--ink); border-radius: 50%;
+    }
+    .t-item.key::before { background: var(--gold); }
+    .t-date { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--grana); }
+    .t-item p { color: #3a3b44; max-width: 560px; }
+
+    /* ---------- VENUE ---------- */
+    .venue {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center;
+    }
+    .venue-art {
+      aspect-ratio: 4 / 3; position: relative;
+      background: linear-gradient(135deg, var(--blau) 0 50%, var(--grana) 50% 100%);
+      border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .venue-art svg { width: 70%; height: auto; }
+    .facts { list-style: none; margin-top: 26px; border-top: 2px solid var(--ink); }
+    .facts li {
+      display: flex; justify-content: space-between; gap: 20px;
+      padding: 14px 0; border-bottom: 1px solid #d7d2c6;
+    }
+    .facts li span:first-child { color: var(--muted); }
+    .facts li span:last-child { font-weight: 700; text-align: right; }
+
+    /* ---------- QUOTE BAND ---------- */
+    .band {
+      background: var(--grana); color: #fff; text-align: center;
+      padding: 90px 6vw;
+    }
+    .band .display { font-size: clamp(2.4rem, 6vw, 4.6rem); max-width: 1000px; margin: 0 auto; }
+    .band .display span { color: var(--gold); }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--ink); color: #aaa; padding: 40px 6vw;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: .85rem;
+    }
+    footer a { color: var(--gold); }
+
+    /* ---------- REVEAL ANIMATION ---------- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 800px) {
+      nav ul { display: none; }
+      .venue { grid-template-columns: 1fr; }
+      section { padding: 80px 6vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="#top" class="logo">BCN<span>92</span> · JUDO</a>
+    <ul>
+      <li><a href="#stats">The Games</a></li>
+      <li><a href="#medals">Israel</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#venue">Venue</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="belt"></div>
+    <div class="hero-inner">
+      <div class="kicker">Barcelona · Summer 1992</div>
+      <h1>Ippon in<br><em>Barcelona</em></h1>
+      <p>The Olympic judo tournament on the mats of Palau Blaugrana, and the week Israel won its first Olympic medals.</p>
+    </div>
+    <div class="scroll-cue">Scroll ↓</div>
+  </header>
+
+  <!-- STATS -->
+  <section class="stats" id="stats">
+    <div class="label">The Tournament</div>
+    <h2 class="reveal">Seven days on the tatami</h2>
+    <p class="lead reveal" style="color:#dfe4f2">
+      Judo at the Barcelona Games ran from 27 July to 2 August 1992. It was a historic edition:
+      for the first time, women's judo was a full Olympic medal sport, with seven weight classes
+      for women alongside seven for men.
+    </p>
+    <div class="stat-grid">
+      <div class="stat reveal"><div class="num" data-count="14">0</div><div class="txt">Weight classes (7 men · 7 women)</div></div>
+      <div class="stat reveal"><div class="num" data-count="433">0</div><div class="txt">Judoka competing</div></div>
+      <div class="stat reveal"><div class="num" data-count="93">0</div><div class="txt">Nations on the mat</div></div>
+      <div class="stat reveal"><div class="num" data-count="6400">0</div><div class="txt">Seats at Palau Blaugrana</div></div>
+    </div>
+  </section>
+
+  <!-- MEDALS -->
+  <section id="medals">
+    <div class="label">Israel · First Olympic Medals</div>
+    <h2 class="reveal">Two days that changed<br>Israeli sport</h2>
+    <p class="lead reveal">
+      Before Barcelona, Israel had never won an Olympic medal. Then, on back-to-back days in the
+      same arena, two judoka put the country on the podium for the first time.
+    </p>
+
+    <div class="medal-grid">
+      <article class="medal-card reveal">
+        <div class="medal silver">2</div>
+        <h3>Yael Arad</h3>
+        <div class="meta">Silver · Women −61 kg · 30 July 1992</div>
+        <p>
+          The first Olympic medal in Israel's history. Arad dedicated it to the eleven Israeli
+          athletes and coaches murdered at the Munich Olympics in 1972, twenty years earlier.
+        </p>
+      </article>
+
+      <article class="medal-card reveal">
+        <div class="medal bronze">3</div>
+        <h3>Oren Smadja</h3>
+        <div class="meta">Bronze · Men −71 kg · 31 July 1992</div>
+        <p>
+          One day after Arad's silver, Smadja won bronze in the lightweight division,
+          becoming the first Israeli man ever to win an Olympic medal.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- QUOTE BAND -->
+  <div class="band">
+    <p class="display reveal">One city. One arena. <span>Israel's first two Olympic medals.</span></p>
+  </div>
+
+  <!-- TIMELINE -->
+  <section class="timeline-section" id="timeline">
+    <div class="label">Timeline</div>
+    <h2 class="reveal">The road to the podium</h2>
+
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-date">17 Oct 1986</div>
+        <p>The IOC picks Barcelona to host the 1992 Summer Olympics, ahead of Paris, Brisbane, Belgrade, Birmingham and Amsterdam.</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">27 Jul 1992</div>
+        <p>Judo opens at Palau Blaugrana with the heavyweight divisions.</p>
+      </div>
+      <div class="t-item key reveal">
+        <div class="t-date">30 Jul 1992</div>
+        <p>Yael Arad wins silver in the women's −61 kg. Israel has its first Olympic medal.</p>
+      </div>
+      <div class="t-item key reveal">
+        <div class="t-date">31 Jul 1992</div>
+        <p>Oren Smadja takes bronze in the men's −71 kg, Israel's first medal by a man.</p>
+      </div>
+      <div class="t-item reveal" style="padding-bottom:0">
+        <div class="t-date">2 Aug 1992</div>
+        <p>The tournament ends with the extra-lightweight divisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUE -->
+  <section id="venue">
+    <div class="venue">
+      <div class="venue-art reveal">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="10" y="10" width="180" height="130" fill="#e9dfc4" stroke="#0d0d12" stroke-width="3"/>
+          <rect x="35" y="30" width="130" height="90" fill="#edbb00" stroke="#0d0d12" stroke-width="3"/>
+          <g stroke="#0d0d12" stroke-width="1" opacity=".35">
+            <line x1="10" y1="53" x2="190" y2="53"/><line x1="10" y1="96" x2="190" y2="96"/>
+            <line x1="55" y1="10" x2="55" y2="140"/><line x1="100" y1="10" x2="100" y2="140"/><line x1="145" y1="10" x2="145" y2="140"/>
+          </g>
+          <circle cx="82" cy="75" r="12" fill="#fff" stroke="#0d0d12" stroke-width="3"/>
+          <circle cx="118" cy="75" r="12" fill="#13306e" stroke="#0d0d12" stroke-width="3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="label">The Venue</div>
+        <h2 class="reveal">Palau Blaugrana</h2>
+        <p class="lead reveal">
+          The judo mats were laid in FC Barcelona's indoor arena, next to Camp Nou, normally home
+          to the club's basketball, handball and roller hockey teams.
+        </p>
+        <ul class="facts reveal">
+          <li><span>Opened</span><span>1971</span></li>
+          <li><span>Olympic capacity</span><span>6,400</span></li>
+          <li><span>1992 sports</span><span>Judo, Roller hockey, Taekwondo</span></li>
+          <li><span>Judo dates</span><span>27 July – 2 August 1992</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Barcelona 1992 · Judo — a fan project</span>
+    <span>Data: <a href="https://www.olympedia.org/editions/23/sports/JUD" target="_blank" rel="noopener">Olympedia</a></span>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    function countUp(el) {
+      const target = +el.dataset.count;
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        const num = entry.target.querySelector('[data-count]');
+        if (num) countUp(num);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
